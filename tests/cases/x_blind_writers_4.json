@@ -1,0 +1,1 @@
+{"ops":[{"op":"begin","txn":"b0"},{"op":"begin","txn":"b1"},{"op":"write","txn":"b0","key":"y","value":0},{"op":"commit","txn":"b0"},{"op":"write","txn":"b1","key":"y","value":1},{"op":"commit","txn":"b1"},{"op":"begin","txn":"rd"},{"op":"read","txn":"rd","key":"y"},{"op":"commit","txn":"rd"},{"op":"gc"},{"op":"stats"}],"expected":["committed","committed",1,"committed",{"y":1}]}

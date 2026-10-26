@@ -1,0 +1,101 @@
+{
+ "ops": [
+  {
+   "op": "begin",
+   "txn": "w1"
+  },
+  {
+   "op": "write",
+   "txn": "w1",
+   "key": "k",
+   "value": 10
+  },
+  {
+   "op": "commit",
+   "txn": "w1"
+  },
+  {
+   "op": "open_snapshot",
+   "snap": "old"
+  },
+  {
+   "op": "begin",
+   "txn": "w2"
+  },
+  {
+   "op": "write",
+   "txn": "w2",
+   "key": "k",
+   "value": 20
+  },
+  {
+   "op": "commit",
+   "txn": "w2"
+  },
+  {
+   "op": "begin",
+   "txn": "reader"
+  },
+  {
+   "op": "begin",
+   "txn": "w3"
+  },
+  {
+   "op": "write",
+   "txn": "w3",
+   "key": "k",
+   "value": 30
+  },
+  {
+   "op": "commit",
+   "txn": "w3"
+  },
+  {
+   "op": "begin",
+   "txn": "w4"
+  },
+  {
+   "op": "write",
+   "txn": "w4",
+   "key": "k",
+   "value": 40
+  },
+  {
+   "op": "commit",
+   "txn": "w4"
+  },
+  {
+   "op": "stats"
+  },
+  {
+   "op": "gc"
+  },
+  {
+   "op": "stats"
+  },
+  {
+   "op": "read",
+   "snap": "old",
+   "key": "k"
+  },
+  {
+   "op": "read",
+   "txn": "reader",
+   "key": "k"
+  },
+  {
+   "op": "commit",
+   "txn": "reader"
+  },
+  {
+   "op": "close_snapshot",
+   "snap": "old"
+  },
+  {
+   "op": "gc"
+  },
+  {
+   "op": "stats"
+  }
+ ]
+}

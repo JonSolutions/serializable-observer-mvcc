@@ -1,0 +1,90 @@
+{
+ "ops": [
+  {
+   "op": "begin",
+   "txn": "seed"
+  },
+  {
+   "op": "write",
+   "txn": "seed",
+   "key": "on_call_a",
+   "value": 1
+  },
+  {
+   "op": "write",
+   "txn": "seed",
+   "key": "on_call_b",
+   "value": 1
+  },
+  {
+   "op": "commit",
+   "txn": "seed"
+  },
+  {
+   "op": "begin",
+   "txn": "alice"
+  },
+  {
+   "op": "begin",
+   "txn": "bob"
+  },
+  {
+   "op": "read",
+   "txn": "alice",
+   "key": "on_call_a"
+  },
+  {
+   "op": "read",
+   "txn": "alice",
+   "key": "on_call_b"
+  },
+  {
+   "op": "read",
+   "txn": "bob",
+   "key": "on_call_a"
+  },
+  {
+   "op": "read",
+   "txn": "bob",
+   "key": "on_call_b"
+  },
+  {
+   "op": "write",
+   "txn": "alice",
+   "key": "on_call_a",
+   "value": 0
+  },
+  {
+   "op": "write",
+   "txn": "bob",
+   "key": "on_call_b",
+   "value": 0
+  },
+  {
+   "op": "commit",
+   "txn": "alice"
+  },
+  {
+   "op": "commit",
+   "txn": "bob"
+  },
+  {
+   "op": "begin",
+   "txn": "check"
+  },
+  {
+   "op": "read",
+   "txn": "check",
+   "key": "on_call_a"
+  },
+  {
+   "op": "read",
+   "txn": "check",
+   "key": "on_call_b"
+  },
+  {
+   "op": "commit",
+   "txn": "check"
+  }
+ ]
+}

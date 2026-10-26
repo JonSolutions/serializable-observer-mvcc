@@ -1,0 +1,69 @@
+{
+ "ops": [
+  {
+   "op": "begin",
+   "txn": "t1"
+  },
+  {
+   "op": "write",
+   "txn": "t1",
+   "key": "x",
+   "value": 1
+  },
+  {
+   "op": "write",
+   "txn": "t1",
+   "key": "y",
+   "value": 2
+  },
+  {
+   "op": "commit",
+   "txn": "t1"
+  },
+  {
+   "op": "begin",
+   "txn": "t2"
+  },
+  {
+   "op": "read",
+   "txn": "t2",
+   "key": "x"
+  },
+  {
+   "op": "write",
+   "txn": "t2",
+   "key": "x",
+   "value": 5
+  },
+  {
+   "op": "read",
+   "txn": "t2",
+   "key": "x"
+  },
+  {
+   "op": "read",
+   "txn": "t2",
+   "key": "z"
+  },
+  {
+   "op": "commit",
+   "txn": "t2"
+  },
+  {
+   "op": "open_snapshot",
+   "snap": "s1"
+  },
+  {
+   "op": "read",
+   "snap": "s1",
+   "key": "x"
+  },
+  {
+   "op": "close_snapshot",
+   "snap": "s1"
+  },
+  {
+   "op": "stats"
+  }
+ ]
+}
